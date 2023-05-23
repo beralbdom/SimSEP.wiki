@@ -3,7 +3,7 @@
 **[2. Entrada de dados](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados)** \
 [2.1 Entrada de dados](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados#1-entrada-de-dados) \
 [2.2. Formatação do arquivo de entrada](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados#2-formata%C3%A7%C3%A3o-do-arquivo-de-entrada) \
-**3. Funcionamento do script principal** \
+**[3. Funcionamento do script principal](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal)** \
 3.1. Fluxograma do script principal \
 [3.2. Função "GeraPerfil"](https://github.com/beralbdom/SimSEP/wiki/Fun%C3%A7%C3%A3o-%22GeraPerfil%22) \
 3.3. Função "GeraCDF" \
