@@ -1,4 +1,4 @@
-### 1. Entrada de dados
+### 1. Arquivo de entrada
 O simulador toma como entrada um arquivo .txt denominado `Dados_Iniciais.txt` com informações do sistema a ser analisado.
 
 ### 2. Formatação do arquivo de entrada
