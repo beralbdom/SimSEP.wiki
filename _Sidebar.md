@@ -3,10 +3,9 @@
 **[2. Entrada de dados](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados)** \
 [2.1 Entrada de dados](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados#1-entrada-de-dados) \
 [2.2. Formatação do arquivo de entrada](https://github.com/beralbdom/SimSEP/wiki/Entrada-de-dados#2-formata%C3%A7%C3%A3o-do-arquivo-de-entrada)
-**3. Funcionamento do script principal**
-3.1. Fluxograma do script principal
-3.2. Função "GeraPerfil"
-3.3. Função "GeraCDF"
-3.3.1. O formato CDF
-3.4. Função "MainDespacho"
-3.5. 
+**3. Funcionamento do script principal** \
+3.1. Fluxograma do script principal \
+3.2. Função "GeraPerfil" \ 
+3.3. Função "GeraCDF" \
+3.3.1. O formato CDF \
+3.4. Função "MainDespacho" \
