@@ -1,3 +1,5 @@
+### 3.1. Fluxograma do script principal
+
 ### 3.2 Função "GeraPerfil"
 A função "GeraPerfil" é responsável por gerar o perfil de carga com base no arquivo Excel `SimSEP\Dados\PerfisDeCarga.xlsx` que contém os pesos dos perfis de carga.
 
