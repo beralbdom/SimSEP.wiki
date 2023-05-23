@@ -2,7 +2,7 @@
 O simulador toma como entrada um arquivo .txt com informações do sistema a ser analisado.
 
 ### 2. Formatação do arquivo de entrada
-O arquivo de entrada deve conter a _quantidade _de barras do sistema, o _step _do perfil de carga (em segundos) e o _tipo de carga por barra_. Para um exemplo de um sistema com 5 barras, define-se o número de barras do sistema e o step na linha 2. A partir da linha 6, deve-se definir o tipo de carga para cada barra (de 1 a 5), de modo que a linha imediatamente após a última carga seja `default      Comercial`.
+O arquivo de entrada deve conter a _quantidade de barras do sistema_, o _step_ do perfil de carga (em segundos) e o _tipo de carga por barra_. Para um exemplo de um sistema com 5 barras, define-se o número de barras do sistema e o step na linha 2. A partir da linha 6, deve-se definir o tipo de carga para cada barra (de 1 a 5), de modo que a linha imediatamente após a última carga seja `default      Comercial`.
 
 ```
 Qt. Barras  Step Perfil Carga (em minutos)
