@@ -3,8 +3,7 @@ A fazer.
 
 ***
 ### 3.2 Função "GeraPerfil"
-A função "GeraPerfil" é responsável por gerar o perfil de carga com base no arquivo Excel `SimSEP\Dados\PerfisDeCarga.xlsx` que contém os pesos dos perfis de carga.
-
+Essa função é usada no código para gerar perfis de carga com base nos tipos de carga especificados no arquivo `Dados_Iniciais.txt`. Cada perfil de carga é armazenado na matriz `Carga` para uso posterior no cálculo do despacho econômico.
 ```
 function [Carga] = GeraPerfil(DirD, TipoDeCarga, qi_hora, qi_dia, x_pc, Carga)
 ```
@@ -25,11 +24,9 @@ Em um loop for, a função itera sobre os instantes do dia `qi_dia` e usa a fun�
 
 No final da função, a matriz `Carga` atualizada é retornada.
 
-Essa função é usada no código para gerar perfis de carga com base nos tipos de carga especificados no arquivo `Dados_Iniciais.txt`. Cada perfil de carga é armazenado na matriz `Carga` para uso posterior no cálculo do despacho econômico.
-
 ***
 ### 3.3 Função "GeraCdf"
-A função "GeraCdf" é responsável por gerar arquivos CDF com base nos perfis de carga.
+Essa função é usada no código para gerar os arquivos CDF com base nos perfis de carga. Cada arquivo CDF gerado contém os dados de carga atualizados para cada instante de tempo do dia.
 ```
 function [] = GeraCdf(Carga, DirCDF, NB, qi_dia, NB_TC, x_pc)
 ```
@@ -52,4 +49,35 @@ Em seguida, as potências ativa e reativa atualizadas são convertidas em string
 
 Quando a função encontra o valor "-999" no arquivo CDF de leitura, indica o fim dos dados das barras. O loop while é interrompido e a função continua a ler as linhas restantes do arquivo CDF original e escrevê-las no novo arquivo CDF. Após o término do loop, todos os arquivos são fechados.
 
-Essa função é usada no código para gerar os arquivos CDF com base nos perfis de carga atualizados. Cada arquivo CDF gerado contém os dados de carga atualizados para cada instante de tempo do dia.
+***
+### Função "escreve_flow"
+Essa função é usada no código para ler o arquivo CDF original, atualizar os dados dos fluxos de potência e escrever um novo arquivo CDF com os dados atualizados.
+```
+function[] = escreve_flow(DirDesp, DirR, NB, im, horas, mins, V, Pt, Qt, Sb, D_BUS)
+```
+
+Entradas:
+* `DirDesp` : Diretório do arquivo CDF original.
+* `DirR` : Diretório para salvar o novo arquivo CDF com os dados atualizados.
+* `NB` : Número de barras.
+* `im` : Índice da iteração.
+* `horas` : Horas no formato string.
+* `mins` : Minutos no formato string.
+* `V` : Vetor de magnitudes de tensão nas barras.
+* `Pt` : Matriz de potência ativa nas barras.
+* `Qt` : Matriz de potência reativa nas barras.
+* `Sb` : Potência base do sistema.
+* `D_BUS` : Matriz de demanda de potência ativa e reativa nas barras.
+
+A função começa abrindo o arquivo CDF original para leitura `Arq_CDF` e cria um novo arquivo CDF para escrever os dados de fluxo. Em um loop while, a função lê uma linha do arquivo CDF original `Lin`. Se a linha contiver a string `BUS DATA`, indica que os dados das barras começarão a ser lidos. Dentro do loop while, a função continua lendo as linhas do arquivo até encontrar a string `-999`, indicando o fim dos dados das barras.
+
+Dentro desse loop, a função verifica se o comprimento da linha `Lin` é maior que 100, o que indica que contém informações relevantes das barras. Para cada barra lida, a função extrai o número da barra `Barra` e o tipo de barra `Tipo`. Em seguida, são feitas manipulações nos dados de magnitude de tensão `Vcdf` e ângulo de tensão `Tetacdf` com base nos vetores `V`. As grandezas `Vcdf` e `Tetacdf` são convertidas em strings e substituem os valores originais nas posições adequadas na linha `Lin`.
+
+Em seguida, a função verifica o tipo de barra:
+* Se for do tipo 3, são realizadas manipulações nos dados de potência ativa `PGMW` e potência reativa `PGMVar` com base nas matrizes `Pt`, `Qt`, `Sb` e `D_BUS`. Os valores atualizados são convertidos em strings e substituem os valores originais nas posições adequadas.
+* Se o tipo de barra for 2, apenas a potência reativa é atualizada e escrita na linha `Lin`.
+
+Após cada modificação na linha `Lin`, ela é escrita no novo arquivo CDF `Arq_CDF_Flx`.
+
+***
+### Função ""
