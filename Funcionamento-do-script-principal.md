@@ -7,16 +7,6 @@ A função "GeraPerfil" é responsável por gerar o perfil de carga com base no 
 
 ```
 function [Carga] = GeraPerfil(DirD, TipoDeCarga, qi_hora, qi_dia, x_pc, Carga)
-
-    fileID = strcat(DirD, 'PerfisdeCarga.xlsx');
-    Sheets = TipoDeCarga;
-    horaX = xlsread(fileID, Sheets, 'A2:A25');
-    PesosY = xlsread(fileID, Sheets, 'B2:B25');
-    
-    for i = 1 : qi_dia
-        Carga(i, x_pc) = interp1(horaX, PesosY, (i/qi_hora), 'pchip', 'extrap');
-    end
-end
 ```
 
 Entradas:
@@ -35,6 +25,30 @@ Em um loop for, a função itera sobre os instantes do dia `qi_dia` e usa a fun�
 
 No final da função, a matriz `Carga` atualizada é retornada.
 
-Essa função é usada no código principal para gerar perfis de carga com base nos tipos de carga especificados no arquivo `Dados_Iniciais.txt`. Cada perfil de carga é armazenado na matriz `Carga` para uso posterior no cálculo do despacho econômico.
+Essa função é usada no código para gerar perfis de carga com base nos tipos de carga especificados no arquivo `Dados_Iniciais.txt`. Cada perfil de carga é armazenado na matriz `Carga` para uso posterior no cálculo do despacho econômico.
 
-### 3.3 Função "GeraCDF"
+### 3.3 Função "GeraCdf"
+A função "GeraCdf" é responsável por gerar arquivos CDF com base nos perfis de carga.
+```
+function [] = GeraCdf(Carga, DirCDF, NB, qi_dia, NB_TC, x_pc)
+```
+
+Entradas:
+* `Carga`: Matriz com os perfis de carga gerados pela função "GeraPerfil";
+* `DirCDF`: Diretório para salvar os arquivos CDF gerados;
+* `NB`: Número de barras;
+* `qi_dia`: Quantidade de instantes em um dia;
+* `NB_TC`: Matriz com os tipos de carga e as barras correspondentes;
+* `x_pc`: Índice do perfil de carga.
+
+A função começa abrindo um arquivo CDF existente para leitura. Em seguida, a função itera sobre os instantes do dia `qi_dia`. Dentro do loop, são feitas manipulações nos nomes dos arquivos para gerar um novo nome de arquivo para cada instante de tempo. Em seguida, o novo arquivo é aberto para escrita.
+
+Enquanto não chegar ao final do arquivo CDF de leitura, a função lê uma linha `tline` por vez. Se a linha contiver a string `BUS DATA FOLLOWS`, indica que os dados das barras começarão a ser lidos. Dentro do loop while, a função lê as informações das barras do arquivo CDF original e realiza algumas manipulações nos dados de potência ativa e reativa com base nos perfis de carga.
+
+Para cada barra lida, a função verifica se ela corresponde a algum tipo de carga especificado na matriz `NB_TC`. Se corresponder, a potência ativa `PMW` e a potência reativa `QMVar` são multiplicadas pelo fator de carga correspondente ao perfil de carga e ao instante de tempo atual.
+
+Em seguida, as potências ativa e reativa atualizadas são convertidas em strings e substituem os valores originais na linha tline. Essa linha atualizada é então escrita no novo arquivo CDF.
+
+Quando a função encontra o valor "-999" no arquivo CDF de leitura, indica o fim dos dados das barras. O loop while é interrompido e a função continua a ler as linhas restantes do arquivo CDF original e escrevê-las no novo arquivo CDF. Após o término do loop, todos os arquivos são fechados.
+
+Essa função é usada no código para gerar os arquivos CDF com base nos perfis de carga atualizados. Cada arquivo CDF gerado contém os dados de carga atualizados para cada instante de tempo do dia.
