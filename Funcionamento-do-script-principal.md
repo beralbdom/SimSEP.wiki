@@ -34,12 +34,12 @@ function [] = GeraCdf(Carga, DirCDF, NB, qi_dia, NB_TC, x_pc)
 ```
 
 Entradas:
-* `Carga`: Matriz com os perfis de carga gerados pela [função "GeraPerfil"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#32-fun%C3%A7%C3%A3o-geraperfil);
-* `DirCDF`: Diretório para salvar os arquivos CDF gerados;
-* `NB`: Número de barras;
-* `qi_dia`: Quantidade de instantes em um dia;
-* `NB_TC`: Matriz com os tipos de carga e as barras correspondentes;
-* `x_pc`: Índice do perfil de carga.
+* `Carga` : Matriz com os perfis de carga gerados pela [função "GeraPerfil"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#32-fun%C3%A7%C3%A3o-geraperfil);
+* `DirCDF` : Diretório para salvar os arquivos CDF gerados;
+* `NB` : Número de barras;
+* `qi_dia` : Quantidade de instantes em um dia;
+* `NB_TC` : Matriz com os tipos de carga e as barras correspondentes;
+* `x_pc` : Índice do perfil de carga.
 
 A função começa abrindo um arquivo CDF existente para leitura. Em seguida, a função itera sobre os instantes do dia `qi_dia`. Dentro do loop, são feitas manipulações nos nomes dos arquivos para gerar um novo nome de arquivo para cada instante de tempo. Em seguida, o novo arquivo é aberto para escrita.
 
