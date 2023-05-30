@@ -7,5 +7,5 @@
 [3.1 Fluxograma do script principal](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#31-fluxograma-do-script-principal) \
 [3.2. Função "GeraPerfil"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#32-fun%C3%A7%C3%A3o-geraperfil) \
 [3.3. Função "GeraCDF"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#33-fun%C3%A7%C3%A3o-geracdf) \
-[3.4 Função "escreve_flow"]() \
+[3.4 Função "escreve_flow"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#34-fun%C3%A7%C3%A3o-escreve_flow) \
 3.4. Função "MainDespacho"
