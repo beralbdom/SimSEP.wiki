@@ -30,3 +30,5 @@ A função recebe os seguintes parâmetros:
 Dentro da função, é lido o arquivo Excel e são extraídas as colunas correspondentes ao tipo de carga especificado e o peso atribuído. Em seguida, um loop é executado para cada instante do dia (variável `qi_dia`). A função `interp1` é utilizada para interpolar os valores dos perfis de carga com base nos dados lidos do arquivo Excel. O resultado é atribuído à matriz `Carga` na posição correspondente.
 
 Dessa forma, a função "GeraPerfil" gera o perfil de carga para o tipo de carga especificado, utilizando os dados do arquivo Excel. O resultado é armazenado na matriz `Carga`.
+
+### 3.3 Função "GeraCDF"
