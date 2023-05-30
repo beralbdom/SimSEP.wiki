@@ -34,7 +34,7 @@ function [] = GeraCdf(Carga, DirCDF, NB, qi_dia, NB_TC, x_pc)
 ```
 
 Entradas:
-* `Carga`: Matriz com os perfis de carga gerados pela função "GeraPerfil";
+* `Carga`: Matriz com os perfis de carga gerados pela [função "GeraPerfil"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#32-fun%C3%A7%C3%A3o-geraperfil);
 * `DirCDF`: Diretório para salvar os arquivos CDF gerados;
 * `NB`: Número de barras;
 * `qi_dia`: Quantidade de instantes em um dia;
