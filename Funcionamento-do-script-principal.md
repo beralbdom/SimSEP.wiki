@@ -16,7 +16,7 @@ Entradas:
 * `x_pc` : O índice da carga atual;
 
 Saída:
-* `Carga` : A matriz que armazena os perfis de carga.
+* `Carga` : A matriz que armazena os perfis de carga. \
 
 
 ```
