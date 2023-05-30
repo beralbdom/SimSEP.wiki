@@ -50,7 +50,7 @@ Em seguida, as potências ativa e reativa atualizadas são convertidas em string
 Quando a função encontra o valor "-999" no arquivo CDF de leitura, indica o fim dos dados das barras. O loop while é interrompido e a função continua a ler as linhas restantes do arquivo CDF original e escrevê-las no novo arquivo CDF. Após o término do loop, todos os arquivos são fechados.
 
 ***
-### Função "escreve_flow"
+### 3.4 Função "escreve_flow"
 Essa função é usada no código para ler o arquivo CDF original, atualizar os dados dos fluxos de potência e escrever um novo arquivo CDF com os dados atualizados.
 ```
 function[] = escreve_flow(DirDesp, DirR, NB, im, horas, mins, V, Pt, Qt, Sb, D_BUS)
@@ -80,4 +80,4 @@ Em seguida, a função verifica o tipo de barra:
 Após cada modificação na linha `Lin`, ela é escrita no novo arquivo CDF `Arq_CDF_Flx`.
 
 ***
-### Função ""
+### 3.5 Função ""
