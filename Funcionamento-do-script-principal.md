@@ -51,7 +51,7 @@ Quando a função encontra o valor "-999" no arquivo CDF de leitura, indica o fi
 
 ***
 ### 3.4 Função "escreve_flow"
-Essa função é usada no código para ler o arquivo CDF original, atualizar os dados dos fluxos de potência e escrever um novo arquivo CDF com os dados atualizados.
+Essa função é usada no código para ler o arquivo CDF gerado pela [função "GeraCdf"](https://github.com/beralbdom/SimSEP/wiki/Funcionamento-do-script-principal#33-fun%C3%A7%C3%A3o-geracdf), atualizar os dados dos fluxos de potência e escrever um novo arquivo CDF com os dados atualizados.
 ```
 function[] = escreve_flow(DirDesp, DirR, NB, im, horas, mins, V, Pt, Qt, Sb, D_BUS)
 ```
