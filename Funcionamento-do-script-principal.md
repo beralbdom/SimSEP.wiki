@@ -27,6 +27,7 @@ No final da função, a matriz `Carga` atualizada é retornada.
 
 Essa função é usada no código para gerar perfis de carga com base nos tipos de carga especificados no arquivo `Dados_Iniciais.txt`. Cada perfil de carga é armazenado na matriz `Carga` para uso posterior no cálculo do despacho econômico.
 
+***
 ### 3.3 Função "GeraCdf"
 A função "GeraCdf" é responsável por gerar arquivos CDF com base nos perfis de carga.
 ```
