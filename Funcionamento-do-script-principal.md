@@ -16,9 +16,9 @@ Entradas:
 * `x_pc` : O índice da carga atual;
 
 Saída:
-* `Carga` : A matriz que armazena os perfis de carga.
+* `Carga` : A matriz que armazena os perfis de carga.\
 
-\```
+```
 adicionar codigo correspondente
 ```
 A função começa lendo um arquivo de planilha do Excel chamado `PerfisdeCarga.xlsx` a partir do diretório especificado em `DirD`. Em seguida, os dados são lidos para as variáveis `horaX`, `PesosY` usando a função `xlsread`. Essas variáveis representam as horas do dia e os respectivos pesos de carga.
