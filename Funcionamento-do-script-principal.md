@@ -19,18 +19,20 @@ Saída:
 * `Carga` : A matriz que armazena os perfis de carga.
 <br/><br/>
 ```
-adicionar codigo correspondente
+fileID = strcat(DirD, 'PerfisdeCarga.xlsx');
+    Sheets = TipoDeCarga;
+    horaX = xlsread(fileID, Sheets, 'A2:A25');
+    PesosY = xlsread(fileID, Sheets, 'B2:B25');
 ```
 A função começa lendo um arquivo de planilha do Excel chamado `PerfisdeCarga.xlsx` a partir do diretório especificado em `DirD`. Em seguida, os dados são lidos para as variáveis `horaX`, `PesosY` usando a função `xlsread`. Essas variáveis representam as horas do dia e os respectivos pesos de carga.
 <br/><br/>
 ```
-adicionar codigo correspondente
+for i = 1 : qi_dia
+        Carga(i, x_pc) = interp1(horaX, PesosY, (i/qi_hora), 'pchip','extrap');
+    end
 ```
 Em um loop for, a função itera sobre os instantes do dia `qi_dia` e usa a função `interp1` para interpolar os pesos de carga a partir das horas do dia. A função `interp1` realiza uma interpolação cúbica ("pchip") e extrapola os valores além do intervalo dos dados fornecidos. O valor interpolado é então atribuído à matriz `Carga` na posição correspondente `(i, x_pc)`, onde `i` representa o instante do dia e `x_pc` representa o índice do perfil de carga.
-<br/><br/>
-```
-adicionar codigo correspondente
-```
+
 No final da função, a matriz `Carga` atualizada é retornada.
 
 
@@ -50,18 +52,52 @@ Entradas:
 * `x_pc` : Índice do perfil de carga.
 <br/><br/>
 ```
-adicionar codigo correspondente
+for i = 1: qi_dia
+  sis_file = strcat(DirCDF,'ieee',int2str(NB),'.cdf');
+  fid = fopen(sis_file, 'r');
+  hora=(i*24/qi_dia);horaf=fix(hora);
+  min=(hora-fix(hora))*60;minr=round(min);
+  if horaf <10
+      horas=strcat('0',int2str(horaf));
+  else
+      horas=int2str(horaf);
+  end
+  if minr <10
+      mins=strcat('0',int2str(minr));
+  else
+      mins=int2str(minr);
+  end
+  new_file=strcat(DirCDF,'ieee',int2str(NB),'_',int2str(i),'_',horas,mins,'.txt');
+  filen=fopen(new_file,'wt');
 ```
 A função começa abrindo um arquivo CDF existente para leitura. Em seguida, a função itera sobre os instantes do dia `qi_dia`. Dentro do loop, são feitas manipulações nos nomes dos arquivos para gerar um novo nome de arquivo para cada instante de tempo. Em seguida, o novo arquivo é aberto para escrita.
 <br/><br/>
 ```
-adicionar codigo correspondente
+while ~feof(fid)
+    tline=fgetl(fid);
+    if  ~isempty(strfind(tline, 'BUS DATA FOLLOWS'))
+      fprintf(filen,'%s\n',tline);
+      while 1
+        tline = fgetl(fid);
+        if  strcmp(tline(1:4), '-999')
+            fprintf(filen,'%s\n',tline);
+            break
+        end
+        Barra = str2double(tline(1:4));
+        PMW = str2double(tline(41:49));
+        QMVar = str2double(tline(50:58));
+        for m=1:x_pc
+            if Barra==str2double(NB_TC(m,1))
+                PMW = Carga(i,m)*PMW;
+                QMVar = Carga(i,m)*QMVar;
+                break
+            elseif m==x_pc
+                PMW = Carga(i,m)*PMW;
+                QMVar = Carga(i,m)*QMVar;
+            end
+        end
 ```
 Enquanto não chegar ao final do arquivo CDF de leitura, a função lê uma linha `tline` por vez. Se a linha contiver a string `BUS DATA FOLLOWS`, indica que os dados das barras começarão a ser lidos. Dentro do loop while, a função lê as informações das barras do arquivo CDF original e realiza algumas manipulações nos dados de potência ativa e reativa com base nos perfis de carga.
-<br/><br/>
-```
-adicionar codigo correspondente
-```
 Para cada barra lida, a função verifica se ela corresponde a algum tipo de carga especificado na matriz `NB_TC`. Se corresponder, a potência ativa `PMW` e a potência reativa `QMVar` são multiplicadas pelo fator de carga correspondente ao perfil de carga e ao instante de tempo atual.
 <br/><br/>
 ```
